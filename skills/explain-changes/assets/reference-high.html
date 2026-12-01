@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Export Code Guide</title>
+<!-- Fonts (SIL Open Font License) from Google Fonts. Delete these three lines for a page that
+     loads nothing from the internet (offline, no third-party request); the font stacks in the
+     style block fall back to system fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column with a sticky contents rail on wide screens; every code block is followed by its numbered line notes. */
+:root {
+  --bg: #f2f4f3;
+  --panel: #ffffff;
+  --ink: #18221f;
+  --muted: #56635e;
+  --line: #d5dcd9;
+  --led: #0f7b5a;
+  --led-soft: #dcefe7;
+  --amber: #a86a12;
+  --amber-soft: #f6ead5;
+  --red: #b3372b;
+  --red-soft: #f8e1de;
+  --add-bg: #ddf1e7;
+  --add-ink: #0b5e43;
+  --del-bg: #f8e1de;
+  --del-ink: #8f2a20;
+  --code-bg: #e9eeec;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816; --panel: #1a2220; --ink: #e3ebe7; --muted: #9aaba4; --line: #2e3a36;
+    --led: #3ccf97; --led-soft: #173b2e; --amber: #e2a94b; --amber-soft: #3a2d16;
+    --red: #ef7b6e; --red-soft: #3e1f1b; --add-bg: #17372a; --add-ink: #7fe0b6;
+    --del-bg: #40211d; --del-ink: #f4a196; --code-bg: #1f2826; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816; --panel: #1a2220; --ink: #e3ebe7; --muted: #9aaba4; --line: #2e3a36;
+  --led: #3ccf97; --led-soft: #173b2e; --amber: #e2a94b; --amber-soft: #3a2d16;
+  --red: #ef7b6e; --red-soft: #3e1f1b; --add-bg: #17372a; --add-ink: #7fe0b6;
+  --del-bg: #40211d; --del-ink: #f4a196; --code-bg: #1f2826; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow-y: auto; }
+nav.toc p { font-family: var(--font-display); font-weight: 700; margin: 0 0 8px; }
+nav.toc ol { margin: 0; padding-left: 20px; display: grid; gap: 3px; color: var(--muted); }
+nav.toc ol ol { margin-top: 3px; font-size: 13px; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--led); text-decoration: underline; }
+/* one even column: prose, notes and code listings share the full width, so long code lines fit on one line */
+main { min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.3rem; margin: 0 0 12px; }
+h2 { font-size: 1.6rem; margin: 60px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.22rem; margin: 36px 0 8px; }
+h3 code { font-size: .9em; }
+p { margin: 0 0 14px; }
+.lede { font-size: 1.15rem; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+a { color: var(--led); }
+a:focus-visible { outline: 2px solid var(--led); outline-offset: 2px; }
+ul, ol { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 4px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--led); margin-bottom: 6px; }
+.file { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: -4px 0 12px; overflow-wrap: anywhere; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 6px; }
+.tag.new { background: var(--led-soft); color: var(--led); }
+.tag.chg { background: var(--amber-soft); color: var(--amber); }
+
+/* code listings */
+.listing { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--code-bg); }
+.listing .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 6px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--panel); }
+.listing pre { margin: 0; padding: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.2px; line-height: 1.6; color: var(--ink); tab-size: 4; }
+/* long lines wrap instead of scrolling; the continuation hangs 2ch past the line's own indent (--ind, set by the script at the end of the page) */
+.listing pre .l { display: inline-block; width: 100%; box-sizing: border-box; vertical-align: top; padding: 0 14px 0 calc(10px + 1.6em + var(--ind, 0ch) + 2ch); text-indent: calc(-1.6em - var(--ind, 0ch) - 2ch); border-left: 4px solid transparent; }
+.listing pre .l::before { content: ""; display: inline-block; width: 1.6em; text-indent: 0; font-weight: 700; text-align: center; text-decoration: none; }
+.listing pre .co { text-indent: 0; }
+.listing pre .add::before { content: "+"; }
+.listing pre .del::before { content: "\2212"; }
+.listing pre .add { background: var(--add-bg); color: var(--add-ink); border-left: 4px solid var(--add-ink); }
+.listing pre .del { background: var(--del-bg); color: var(--del-ink); text-decoration: line-through; text-decoration-thickness: 1.5px; border-left: 4px dashed var(--del-ink); }
+.listing pre .c { color: var(--muted); }
+.listing pre .add .c { color: inherit; opacity: .8; }
+.co { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11px; font-weight: 600; margin-left: 10px; vertical-align: 1px; font-style: normal; text-decoration: none; }
+.notes { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+.notes li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 10px; margin: 0; }
+.notes li > .co { margin: 3px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-grid; place-items: center; min-width: 4.2rem; height: 1.6rem; padding: 0 8px; border-radius: 3px; font-family: var(--font-mono); font-style: normal; font-weight: 700; font-size: 13px; }
+.sw.add { background: var(--add-bg); color: var(--add-ink); border-left: 4px solid var(--add-ink); }
+.sw.del { background: var(--del-bg); color: var(--del-ink); border-left: 4px dashed var(--del-ink); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--led); padding: 12px 16px; border-radius: 6px; margin: 0 0 16px; }
+.note.warn { border-left-color: var(--amber); }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.gloss { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); margin-bottom: 16px; }
+.gloss dt, .gloss dd { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); }
+.gloss dt:first-of-type, .gloss dt:first-of-type + dd { border-top: none; }
+.gloss dt { font-weight: 700; background: var(--code-bg); }
+.figure { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 0 0 16px; overflow-x: auto; }
+.figure svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.cap { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.tbl { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--code-bg); font-weight: 700; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 10px; margin: 0; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-weight: 600; color: var(--led); background: var(--led-soft); border-radius: 999px; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; font-size: 13px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; margin: 0 0 16px; }
+.lane { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lane-h { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+.box { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--bg); display: grid; gap: 3px; min-width: 0; }
+.box code { background: none; padding: 0; font-size: 14px; font-weight: 600; }
+.box span { font-size: 15px; color: var(--muted); line-height: 1.4; }
+.box.hl { border-color: var(--led); background: var(--led-soft); }
+.box.yield { border-color: var(--red); background: var(--red-soft); margin-top: 10px; }
+.arr { text-align: center; color: var(--muted); font-size: 15px; line-height: 1.3; }
+.bridge { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; font-size: 14px; color: var(--muted); max-width: 9.5rem; }
+.bridge b { font-size: 28px; line-height: 1; color: var(--led); }
+.bridge code { font-size: 12.5px; }
+@media (max-width: 760px) { .flow { grid-template-columns: minmax(0, 1fr); } .bridge { max-width: none; } .bridge b { transform: rotate(90deg); } }
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; margin-bottom: 16px; }
+.status div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.status b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.status .ok { color: var(--led); }
+.status .open { color: var(--amber); }
+/* below 1200px the contents rail moves above the text, so the code column keeps its width */
+@media (max-width: 1200px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav.toc { position: static; margin-bottom: 24px; max-height: none; }
+  h1 { font-size: 1.9rem; }
+  .gloss { grid-template-columns: minmax(0, 1fr); }
+  .gloss dd { border-top: none; padding-top: 0; }
+}
+</style>
+<style>
+/* cross-references (HTML mode): function names link to their explanation; a side pop-up returns to the call site */
+main h3[data-fn] { scroll-margin-top: 24px; }
+a.xref { color: inherit; text-decoration: underline dotted var(--led); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
+a.xref:hover, a.xref:focus-visible { color: var(--led); text-decoration-style: solid; }
+.xref-hit { animation: xref-hit 1.8s ease-out; border-radius: 4px; }
+@keyframes xref-hit { 0%, 35% { background: var(--amber-soft); box-shadow: 0 0 0 4px var(--amber-soft); } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+.xref-back { position: fixed; z-index: 10; bottom: max(20px, env(safe-area-inset-bottom, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: stretch; max-width: 17rem; background: var(--panel); color: var(--ink); border: 1px solid var(--led); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); font-family: var(--font-body); }
+.xref-back[hidden] { display: none; }
+.xref-back button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.xref-back .go { display: grid; gap: 2px; text-align: left; padding: 10px 12px 10px 14px; min-width: 0; }
+.xref-back .go b { font-family: var(--font-display); font-size: 1.02rem; color: var(--led); }
+.xref-back .go span { font-size: 13px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.xref-back .x { padding: 0 12px; border-left: 1px solid var(--line); color: var(--muted); font-size: 18px; }
+.xref-back button:hover b, .xref-back .x:hover { color: var(--ink); }
+.xref-back button:focus-visible { outline: 2px solid var(--led); outline-offset: -2px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .xref-hit { animation: none; outline: 2px solid var(--amber); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#why">Why this change?</a></li>
+    <li><a href="#concepts">A few concepts first</a></li>
+    <li><a href="#picture">The big picture</a></li>
+    <li><a href="#config">config.py</a></li>
+    <li><a href="#retry">retry.py</a>
+      <ol>
+        <li><a href="#r-top">Imports and logger</a></li>
+        <li><a href="#r-delays">retry_delays</a></li>
+        <li><a href="#r-send">send_with_retry</a></li>
+      </ol></li>
+    <li><a href="#export">export.py</a>
+      <ol>
+        <li><a href="#e-imports">Imports</a></li>
+        <li><a href="#e-daily">export_daily</a></li>
+        <li><a href="#e-outbox">save_to_outbox</a></li>
+      </ol></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#summarised">Not explained line by line</a></li>
+    <li><a href="#scenarios">Scenarios</a></li>
+    <li><a href="#limits">Known limits</a></li>
+    <li><a href="#status">Verification status</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="eyebrow">Issue #142 · branch fix/export-retry</div>
+<h1>Order export retry: uncommitted code changes</h1>
+<p class="lede">Every night a small program sends the day's order summary to the accounting department's computer. Until now, if that computer happened to be busy for a moment, the summary was lost. After this change the program tries again a few times, waiting a little longer each time, and if it still cannot get through it keeps the summary in a folder so nothing is lost. This page shows the code function by function and explains every important line.</p>
+
+<div class="legend" aria-label="Code notation">
+  <span><i class="sw add">+ code</i> added line: <b>+</b> in front, solid bar on the left</span>
+  <span><i class="sw del">− code</i> removed line: <b>−</b> in front, dashed bar on the left, struck through</span>
+  <span><i class="co">1</i> line explained below</span>
+  <span>Uncoloured lines are unchanged context. Doc comments and long comments inside functions were removed to save space; long lines continue slightly indented on the next line. The code itself is identical to the repository.</span>
+  <span>Explanation level: <b>high</b> (for readers with no programming background)</span>
+</div>
+
+<h2 id="why">1. Why this change?</h2>
+<p>The company's online shop records every order. Once a night, a small program called the <b>order exporter</b> adds up the day's orders into a short summary — the <b>daily report</b>: the date, how many orders, and the total amount — and sends it to the <b>accounting service</b>, the program the finance team uses to book the day's income.</p>
+<p>In March the finance team noticed that the reports for three days had never arrived. The program's logs told the story. At the exact moment the exporter ran, the accounting service was restarting for its nightly maintenance, which takes about <b>30 seconds</b>. The exporter tried once, got no answer, and then tried its fallback: uploading a copy to an old file server (FTP). That server had been switched off in January, so the fallback failed as well, and the report was gone.</p>
+<p>What the finance team noticed: missing days in their books. What they will notice after the change: nothing — the report arrives a few seconds later than usual on maintenance nights. Only if the accounting service is down for a long time does someone have to step in, and then the report is waiting for them in a folder.</p>
+<p>The change in short:</p>
+<ul>
+  <li>A failed send is <b>repeated</b>: up to <b>4 attempts</b> in total. Between attempts the program pauses <b>2, then 4, then 8 seconds</b> (14 seconds of pausing in all).</li>
+  <li>If all four attempts fail, the report is <b>saved as a file</b> in a folder called <code>outbox</code>, and one error line in the log says where the file is.</li>
+  <li>The FTP fallback, which could no longer work, is <b>removed</b>.</li>
+</ul>
+
+<h2 id="concepts">2. A few concepts first</h2>
+<dl class="gloss">
+  <dt>Accounting service</dt>
+  <dd>Another program, run by the finance team on its own server. The exporter talks to it over the network.</dd>
+  <dt>HTTP request</dt>
+  <dd>The standard way programs send data to each other over the web — the same thing your browser does when it loads a page. The exporter "posts" the report; the service answers with a status number. <b>201</b> means "created, all good".</dd>
+  <dt>Timeout</dt>
+  <dd>How long the exporter waits for an answer before it gives up on that attempt. Here <b>10 seconds</b>.</dd>
+  <dt>Function</dt>
+  <dd>A named piece of code that does one job, written <code>def name(…):</code> in Python. Other code "calls" it by its name followed by brackets, e.g. <code>retry_delays(4, 2)</code>.</dd>
+  <dt>Parameter</dt>
+  <dd>A value a function receives when it is called. In <code>retry_delays(attempts, first_s)</code>, <code>attempts</code> and <code>first_s</code> are parameters; in the call <code>retry_delays(4, 2)</code> they become 4 and 2. A parameter written <code>name=value</code> has a default used when the caller gives none.</dd>
+  <dt>Return value</dt>
+  <dd>The result a function hands back with <code>return</code>. The function stops at that line.</dd>
+  <dt><code>True</code> / <code>False</code></dt>
+  <dd>Python's yes and no. Here: "the report was delivered" or "it was not".</dd>
+  <dt><code>if</code></dt>
+  <dd>Runs the indented lines below it only when a condition holds, e.g. <code>if attempt &lt; attempts:</code> — "if this was not the last attempt".</dd>
+  <dt><code>for</code> loop</dt>
+  <dd>Repeats the indented lines below it once for each value in a series. <code>range(1, 5)</code> is the series 1, 2, 3, 4.</dd>
+  <dt>List</dt>
+  <dd>An ordered row of values in square brackets, e.g. <code>[2, 4, 8]</code>. <code>delays[0]</code> is the first value (Python counts from 0), <code>delays[1]</code> the second.</dd>
+  <dt>Exception</dt>
+  <dd>Python's way of signalling "this went wrong". Normally it stops the program; code can <i>catch</i> it with <code>try</code> / <code>except</code> and react instead.</dd>
+  <dt><code>SendError</code></dt>
+  <dd>The project's own exception for "the accounting service did not take the report" — unreachable, too slow or refusing.</dd>
+  <dt>Retry with backoff</dt>
+  <dd>Trying again after a failure, waiting a little longer each time (here twice as long). Short outages are bridged quickly, and a struggling service is not flooded with requests.</dd>
+  <dt>Outbox</dt>
+  <dd>A folder where reports that could not be delivered are kept as files, like unsent mail in an e-mail program.</dd>
+  <dt>JSON</dt>
+  <dd>A simple text format for data, readable by people and programs: <code>{"date": "2026-03-14", "count": 2}</code>.</dd>
+  <dt>Log</dt>
+  <dd>The program's diary: lines written to a file that operators read when something goes wrong. A <i>warning</i> is less serious than an <i>error</i>.</dd>
+  <dt><code>import</code></dt>
+  <dd>A line at the top of a Python file that makes code from another file or library available in this one.</dd>
+</dl>
+
+<h2 id="picture">3. The big picture</h2>
+<p>Two programs are involved. The exporter decides everything — when to send, when to wait, when to give up. The accounting service only answers. The same report travels from left to right up to four times:</p>
+<div class="flow">
+  <div class="lane">
+    <div class="lane-h">Exporter · once a night</div>
+    <div class="box"><code>export_daily()</code><span>adds up the day's orders into the report</span></div>
+    <div class="arr">↓</div>
+    <div class="box hl"><code>send_with_retry()</code><span>new: up to 4 attempts, pauses 2 · 4 · 8 s</span></div>
+    <div class="arr">↓ each attempt</div>
+    <div class="box"><code>client.post()</code><span>one HTTP request, waits at most 10 s for an answer</span></div>
+    <div class="box yield"><code>save_to_outbox()</code><span>new, only when all 4 attempts failed: the report becomes a file in <code>outbox/</code></span></div>
+  </div>
+  <div class="bridge"><b>→</b><code>POST report</code><span>answer: 201, an error, or silence</span></div>
+  <div class="lane">
+    <div class="lane-h">Accounting service</div>
+    <div class="box"><code>201 Created</code><span>report stored; the exporter stops trying</span></div>
+    <div class="arr">or</div>
+    <div class="box"><code>error / no answer</code><span>restarting, overloaded or offline; the exporter waits and tries again</span></div>
+  </div>
+</div>
+<figure class="figure">
+<svg viewBox="0 0 640 210" role="img" aria-label="Timeline of the worst case: attempts at 0, 2, 6 and 14 seconds, then the report goes to the outbox" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Source Sans 3, Segoe UI, system-ui, sans-serif">
+    <line x1="40" y1="100" x2="500" y2="100" stroke="var(--line)" stroke-width="2"/>
+    <g fill="var(--amber)"><circle cx="60" cy="100" r="11"/><circle cx="120" cy="100" r="11"/><circle cx="240" cy="100" r="11"/><circle cx="480" cy="100" r="11"/></g>
+    <g font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">
+      <text x="60" y="72">try 1</text><text x="120" y="72">try 2</text><text x="240" y="72">try 3</text><text x="480" y="72">try 4</text>
+    </g>
+    <g font-size="14" fill="var(--muted)" text-anchor="middle">
+      <text x="90" y="132">2 s</text><text x="180" y="132">4 s</text><text x="360" y="132">8 s</text>
+    </g>
+    <g font-size="13" fill="var(--muted)" text-anchor="middle">
+      <text x="60" y="170">0 s</text><text x="120" y="170">2 s</text><text x="240" y="170">6 s</text><text x="480" y="170">14 s</text>
+    </g>
+    <text x="40" y="200" font-size="13" fill="var(--muted)">time since the first attempt (ignoring the time each attempt takes)</text>
+    <line x1="493" y1="100" x2="516" y2="100" stroke="var(--led)" stroke-width="2"/>
+    <rect x="520" y="80" width="104" height="40" rx="6" fill="var(--led-soft)" stroke="var(--led)" stroke-width="1.5"/>
+    <text x="572" y="105" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">outbox</text>
+  </g>
+</svg>
+<figcaption class="cap">The worst case, when every attempt fails. The numbers between the dots are the pauses; the numbers under the line are the moments of the attempts. As soon as one attempt succeeds, the exporter stops; the outbox is used only after the fourth failure.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="config">4. <code>config.py</code> <span class="tag chg">changed</span></h2>
+<div class="file">exporter/config.py</div>
+<p>The exporter's settings file. Keeping numbers here, instead of scattering them through the code, means they can be adjusted in one place. Three new settings; nothing else changed.</p>
+<div class="listing"><div class="head"><span>config.py</span><span>lines 3–7</span></div><pre>
+<span class="l">ACCOUNTING_URL = "https://accounting.example.com/api/reports"<i class="co">1</i></span>
+<span class="l">REQUEST_TIMEOUT_S = 10<i class="co">2</i></span>
+<span class="l add">MAX_ATTEMPTS = 4<i class="co">3</i></span>
+<span class="l add">FIRST_DELAY_S = 2<i class="co">4</i></span>
+<span class="l add">OUTBOX_DIR = "outbox"<i class="co">5</i></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>Unchanged: the web address of the accounting service, where reports are sent.</div></li>
+  <li><i class="co">2</i><div>Unchanged, but it matters for the timing: one attempt can take up to <b>10 seconds</b> before it counts as failed. The <code>_S</code> at the end of the name is a reminder that the unit is seconds.</div></li>
+  <li><i class="co">3</i><div>At most <b>4 attempts</b>: the first one plus three repeats. Worst case: 4 attempts × 10 s waiting for an answer + 2 + 4 + 8 s of pauses = 40 + 14 = <b>54 seconds</b>. The nightly restart takes about 30 seconds, so even an attempt that starts just as the restart begins is followed by one after it has finished.</div></li>
+  <li><i class="co">4</i><div>The first pause is <b>2 seconds</b>; each later pause doubles (see <code>retry_delays</code>). Why not just 1 second, many times? Because a service that is struggling should get a moment to recover rather than a stream of requests.</div></li>
+  <li><i class="co">5</i><div>The name of the folder for undelivered reports. It is a relative name: the folder is created inside the folder the exporter is started from.</div></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="retry">5. <code>retry.py</code> <span class="tag new">new file</span></h2>
+<div class="file">exporter/retry.py</div>
+<p>The "try again" rule, in a new small file of its own. It knows nothing about reports, orders or the accounting service: it repeats whatever send function it is given. That keeps it short and easy to test (see <a href="#tests">Tests</a>), and the same rule could be reused for other deliveries later.</p>
+
+<h3 id="r-top">Imports and logger</h3>
+<div class="listing"><div class="head"><span>retry.py</span><span>lines 2–7, new</span></div><pre>
+<span class="l add">import logging<i class="co">1</i></span>
+<span class="l add">import time<i class="co">2</i></span>
+<span class="l add"></span>
+<span class="l add">from .client import SendError<i class="co">3</i></span>
+<span class="l add"></span>
+<span class="l add">log = logging.getLogger(__name__)<i class="co">4</i></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>Python's standard library for writing log lines.</div></li>
+  <li><i class="co">2</i><div>Python's clock library. It provides <code>time.sleep</code>, the real "wait this many seconds" function.</div></li>
+  <li><i class="co">3</i><div>Brings in <code>SendError</code> from the file <code>client.py</code> in the same folder (the leading dot means "same folder"). It is the only kind of failure this file reacts to. Any other error — for example a bug elsewhere in the program — is <b>not</b> retried and shows up immediately, because repeating a bug would only repeat the failure.</div></li>
+  <li><i class="co">4</i><div>Creates a logger named after this file (<code>exporter.retry</code>), so each log line shows which part of the program wrote it.</div></li>
+</ol>
+
+<h3 id="r-delays" data-fn="retry_delays"><code>retry_delays()</code>: how long to pause</h3>
+<p>A new one-line function that works out the pauses in advance.</p>
+<div class="listing"><div class="head"><span>retry.py</span><span>line 10, new</span></div><pre>
+<span class="l add">def retry_delays(attempts, first_s):<i class="co">1</i></span>
+<span class="l add">    return [first_s * 2 ** i for i in range(attempts - 1)]<i class="co">2</i></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>Takes two values: how many attempts there will be, and the first pause in seconds.</div></li>
+  <li><i class="co">2</i><div>Builds a list with one pause for each gap between attempts. Read it from the right: <code>range(attempts - 1)</code> counts <code>i</code> = 0, 1, 2 (three gaps between four attempts); for each <code>i</code>, the pause is <code>first_s * 2 ** i</code>, where <code>2 ** i</code> means "2 to the power i" (1, 2, 4). Worked example with the settings, <code>retry_delays(4, 2)</code>: 2 × 1 = 2, 2 × 2 = 4, 2 × 4 = 8, so the result is <b>[2, 4, 8]</b>. There is no pause after the last attempt, so the list has one entry fewer than there are attempts.</div></li>
+</ol>
+
+<h3 id="r-send" data-fn="send_with_retry"><code>send_with_retry()</code>: try, wait, try again</h3>
+<p>The heart of the change: the loop that makes the attempts.</p>
+<div class="listing"><div class="head"><span>retry.py</span><span>line 15, new</span></div><pre>
+<span class="l add">def send_with_retry(send, payload, attempts, first_s, sleep=time.sleep):<i class="co">1</i></span>
+<span class="l add">    delays = retry_delays(attempts, first_s)<i class="co">2</i></span>
+<span class="l add">    for attempt in range(1, attempts + 1):<i class="co">3</i></span>
+<span class="l add">        try:<i class="co">4</i></span>
+<span class="l add">            send(payload)</span>
+<span class="l add">            return True<i class="co">5</i></span>
+<span class="l add">        except SendError as err:<i class="co">6</i></span>
+<span class="l add">            log.warning("attempt %d of %d failed: %s", attempt, attempts, err)<i class="co">7</i></span>
+<span class="l add">            if attempt &lt; attempts:<i class="co">8</i></span>
+<span class="l add">                sleep(delays[attempt - 1])<i class="co">9</i></span>
+<span class="l add">    return False<i class="co">10</i></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>Five inputs: <code>send</code> is the function that does the actual sending; <code>payload</code> is what to send (here, the report); <code>attempts</code> and <code>first_s</code> come from the settings (4 and 2). <code>sleep</code> is the waiting function: by default the real clock, but a test can pass a stand-in that only writes down the pauses, so tests finish instantly instead of waiting 14 seconds.</div></li>
+  <li><i class="co">2</i><div>Works out the pauses once, before the first attempt: <b>[2, 4, 8]</b>.</div></li>
+  <li><i class="co">3</i><div>Repeats the lines below once per attempt. <code>range(1, attempts + 1)</code> is 1, 2, 3, 4 — numbered from 1 so the log can say "attempt 1 of 4" the way people count.</div></li>
+  <li><i class="co">4</i><div>"Try the next lines; if a <code>SendError</code> happens, jump to the <code>except</code> part instead of stopping the program."</div></li>
+  <li><i class="co">5</i><div>Reached only if <code>send</code> finished without an error, i.e. the service took the report. The function returns <code>True</code> and ends at once: no further attempts, no further pauses. Example: if attempt 1 works, there is no waiting at all — exactly like before the change.</div></li>
+  <li><i class="co">6</i><div>The failure path. <code>err</code> holds the reason, e.g. "HTTP 503" (service unavailable) or "timed out".</div></li>
+  <li><i class="co">7</i><div>Writes one <b>warning</b> line, for example <code>attempt 2 of 4 failed: HTTP 503</code>. A warning, not an error: one failed attempt is expected now and then and is usually followed by a success.</div></li>
+  <li><i class="co">8</i><div>Only pause if another attempt follows. After attempt 4 there is nothing left to wait for.</div></li>
+  <li><i class="co">9</i><div>Pauses before the next attempt. <code>delays[attempt - 1]</code> picks the right pause: after attempt 1 → <code>delays[0]</code> = 2 s, after attempt 2 → <code>delays[1]</code> = 4 s, after attempt 3 → <code>delays[2]</code> = 8 s. (The <code>- 1</code> is there because lists count from 0 and attempts from 1.)</div></li>
+  <li><i class="co">10</i><div>Reached only when all four attempts failed. The function just reports <code>False</code>; deciding what happens to the report is the caller's job (<code>export_daily</code>).</div></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="export">6. <code>export.py</code> <span class="tag chg">changed</span></h2>
+<div class="file">exporter/export.py</div>
+<p>The nightly job itself. It now hands the sending to <code>send_with_retry</code> and gets a new helper, <code>save_to_outbox</code>, for the case where every attempt fails.</p>
+
+<h3 id="e-imports">Imports</h3>
+<div class="listing"><div class="head"><span>export.py</span><span>lines 2–11</span></div><pre>
+<span class="l add">import json<i class="co">1</i></span>
+<span class="l">import logging</span>
+<span class="l add">import os<i class="co">2</i></span>
+<span class="l"></span>
+<span class="l">from . import config</span>
+<span class="l del">from .client import AccountingClient, SendError</span>
+<span class="l del">from .legacy_ftp import upload_backup<i class="co">3</i></span>
+<span class="l add">from .client import AccountingClient<i class="co">4</i></span>
+<span class="l">from .report import build_report</span>
+<span class="l add">from .retry import send_with_retry<i class="co">5</i></span>
+<span class="l"></span>
+<span class="l">log = logging.getLogger(__name__)</span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>The library for writing JSON, the text format of the outbox files.</div></li>
+  <li><i class="co">2</i><div>The library for folders and file paths, needed to create the outbox folder and build the file name.</div></li>
+  <li><i class="co">3</i><div>The FTP fallback is no longer used; its file is deleted (see <a href="#summarised">Not explained line by line</a>).</div></li>
+  <li><i class="co">4</i><div>Same line as before, minus <code>SendError</code>: catching failures moved into <code>retry.py</code>, so this file no longer needs it.</div></li>
+  <li><i class="co">5</i><div>Brings in the new retry loop.</div></li>
+</ol>
+
+<h3 id="e-daily" data-fn="export_daily"><code>export_daily()</code>: the nightly job</h3>
+<p>The scheduler starts this function once a night. The first three lines are unchanged; the part that sends the report is replaced.</p>
+<div class="listing"><div class="head"><span>export.py</span><span>lines 14–22</span></div><pre>
+<span class="l">def export_daily(orders, client=None):<i class="co">1</i></span>
+<span class="l">    client = client or AccountingClient(config.ACCOUNTING_URL, config.REQUEST_TIMEOUT_S)</span>
+<span class="l">    report = build_report(orders)<i class="co">2</i></span>
+<span class="l del">    try:</span>
+<span class="l del">        client.post(report)<i class="co">3</i></span>
+<span class="l del">    except SendError as err:</span>
+<span class="l del">        log.error("export failed: %s", err)</span>
+<span class="l del">        upload_backup(report)<i class="co">4</i></span>
+<span class="l del">        return False</span>
+<span class="l del">    return True</span>
+<span class="l add">    if send_with_retry(client.post, report, config.MAX_ATTEMPTS, config.FIRST_DELAY_S):<i class="co">5</i></span>
+<span class="l add">        return True<i class="co">6</i></span>
+<span class="l add">    path = save_to_outbox(report)<i class="co">7</i></span>
+<span class="l add">    log.error("export failed after %d attempts; report saved to %s", config.MAX_ATTEMPTS, path)<i class="co">8</i></span>
+<span class="l add">    return False<i class="co">9</i></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>Receives the day's orders. <code>client=None</code> lets a test pass in a fake connection; normally the next line creates the real one with the address and the 10-second timeout from the settings.</div></li>
+  <li><i class="co">2</i><div>Builds the report, e.g. <code>{"date": "2026-03-14", "count": 2, "total": 59.9}</code>.</div></li>
+  <li><i class="co">3</i><div>Before: exactly <b>one</b> attempt. A 30-second restart of the service at the wrong moment was enough to lose the night's report.</div></li>
+  <li><i class="co">4</i><div>Before: the fallback was the FTP upload — to a server that no longer exists, so the fallback failed too.</div></li>
+  <li><i class="co">5</i><div>Now: <code>client.post</code> — the sending function itself, without brackets, so it is handed over rather than called here — goes to <code>send_with_retry</code> together with the report and the settings (4 attempts, first pause 2 s). The <code>if</code> asks: did it come back <code>True</code>?</div></li>
+  <li><i class="co">6</i><div>Delivered: the job ends here with success, as before the change.</div></li>
+  <li><i class="co">7</i><div>Reached only after the fourth failure. The report is written to a file; <code>path</code> receives the file's location, e.g. <code>outbox/report-2026-03-14.json</code>.</div></li>
+  <li><i class="co">8</i><div>One <b>error</b> line that says what happened and where the report is: <code>export failed after 4 attempts; report saved to outbox/report-2026-03-14.json</code>. The <code>%d</code> and <code>%s</code> are placeholders filled with the number 4 and the path. This is the line an operator searches for.</div></li>
+  <li><i class="co">9</i><div>The job still reports failure to the scheduler that started it, so the night's run is marked as failed in its overview and does not look like a success.</div></li>
+</ol>
+
+<h3 id="e-outbox" data-fn="save_to_outbox"><code>save_to_outbox()</code>: keep the report as a file</h3>
+<p>A new function that writes one report into the outbox folder.</p>
+<div class="listing"><div class="head"><span>export.py</span><span>line 25, new</span></div><pre>
+<span class="l add">def save_to_outbox(report, outbox_dir=None):<i class="co">1</i></span>
+<span class="l add">    outbox_dir = outbox_dir or config.OUTBOX_DIR<i class="co">2</i></span>
+<span class="l add">    os.makedirs(outbox_dir, exist_ok=True)<i class="co">3</i></span>
+<span class="l add">    path = os.path.join(outbox_dir, f"report-{report['date']}.json")<i class="co">4</i></span>
+<span class="l add">    with open(path, "w", encoding="utf-8") as f:<i class="co">5</i></span>
+<span class="l add">        json.dump(report, f, indent=2)<i class="co">6</i></span>
+<span class="l add">    return path<i class="co">7</i></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>Takes the report and, optionally, a folder. Without a folder (<code>None</code>) the next line uses the one from the settings.</div></li>
+  <li><i class="co">2</i><div>"Use the folder the caller gave, or else <code>outbox</code>." The tests use this to write into a temporary folder instead of the real one.</div></li>
+  <li><i class="co">3</i><div>Creates the folder the first time it is needed. <code>exist_ok=True</code>: if it already exists, carry on without complaint.</div></li>
+  <li><i class="co">4</i><div>Builds the file name from the report's date. The <code>f"…{…}…"</code> form fills the date into the text: for the report of 14 March 2026 the result is <code>outbox/report-2026-03-14.json</code>. Several failed nights give several files side by side. A second failure on the same day overwrites the first file, which is harmless because it holds the same day's report.</div></li>
+  <li><i class="co">5</i><div>Opens the file for writing (<code>"w"</code>) as UTF-8 text. The <code>with</code> block makes sure the file is closed properly afterwards, even if writing fails.</div></li>
+  <li><i class="co">6</i><div>Writes the report as JSON, indented by 2 spaces so a person can read it. The content is exactly what the service would have received.</div></li>
+  <li><i class="co">7</i><div>Hands the file's location back to <code>export_daily</code> for the error line.</div></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="tests">7. Tests <span class="tag new">new files</span></h2>
+<div class="file">tests/test_retry.py · tests/test_export.py</div>
+<p>Tests are small programs that check the real code automatically; they are run with a tool called pytest. They do not contact the accounting service. Instead, a stand-in <code>send</code> function fails on purpose a chosen number of times, and the waiting is replaced by a list that records the pauses — so the tests check the exact pauses without actually waiting.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Test</th><th>What it proves</th></tr></thead>
+  <tbody>
+    <tr><td><code>test_delays_double_each_time</code></td><td>4 attempts starting at 2 s give the pauses <b>[2, 4, 8]</b>.</td></tr>
+    <tr><td><code>test_success_on_third_attempt</code></td><td>The stand-in fails twice ("HTTP 503"), then succeeds: the result is <b>True</b>, and exactly the pauses <b>[2, 4]</b> were taken — no pause after the success.</td></tr>
+    <tr><td><code>test_all_attempts_fail</code></td><td>The stand-in always fails ("timed out"): the result is <b>False</b>, and the pauses were <b>[2, 4, 8]</b> — no pause after the last attempt.</td></tr>
+    <tr><td><code>test_outbox_file_holds_the_report</code></td><td>For the report <code>{"date": "2026-03-14", "count": 2, "total": 59.9}</code> the file is named <code>report-2026-03-14.json</code> and reading it back gives exactly the same report.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="summarised">8. Not explained line by line</h2>
+<div class="tbl"><table>
+  <thead><tr><th>File</th><th>Why</th><th>What changed</th></tr></thead>
+  <tbody>
+    <tr><td><code>exporter/legacy_ftp.py</code></td><td>deleted</td><td>Uploaded a copy of the report to the file server <code>backup.example.com</code> by FTP. That server was switched off in January, so the upload could only fail; the outbox replaces it.</td></tr>
+    <tr><td><code>tests/test_retry.py</code>, <code>tests/test_export.py</code></td><td>tests</td><td>New; summarised in <a href="#tests">Tests</a>.</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="scenarios">9. Scenarios: which lines run, in order?</h2>
+
+<h3>A. A normal night: the service answers at once</h3>
+<ol class="steps">
+  <li><div>At 01:00 the scheduler calls <code>export_daily</code> with 2 orders of 19.90 and 40.00; <code>build_report</code> gives count 2, total 59.9.</div></li>
+  <li><div><code>send_with_retry</code> prepares the pauses [2, 4, 8] with <code>retry_delays</code>; attempt 1 calls <code>client.post</code>, and the service answers 201 within half a second.</div></li>
+  <li><div><code>send_with_retry</code> returns <code>True</code>, <code>export_daily</code> returns <code>True</code>. No pause, no log line about failures — exactly as before the change.</div></li>
+</ol>
+
+<h3>B. The service is restarting (the March problem)</h3>
+<ol class="steps">
+  <li><div>Attempt 1 at 01:00:00 gets no answer; after the 10-second timeout it fails. Warning: <code>attempt 1 of 4 failed: timed out</code>. Pause 2 s.</div></li>
+  <li><div>Attempt 2 at 01:00:12 is refused at once: <code>attempt 2 of 4 failed: HTTP 503</code>. Pause 4 s.</div></li>
+  <li><div>Attempt 3 at 01:00:16: the restart is over, the service answers 201. <code>send_with_retry</code> returns <code>True</code>.</div></li>
+  <li><div>The report is delivered 16 seconds later than usual. The log shows two warnings and no error; nobody has to do anything.</div></li>
+</ol>
+
+<h3>C. The service is down all night</h3>
+<ol class="steps">
+  <li><div>All four attempts time out after 10 s each; the loop pauses 2, 4 and 8 s in between. After about 54 seconds <code>send_with_retry</code> returns <code>False</code>.</div></li>
+  <li><div><code>export_daily</code> calls <code>save_to_outbox</code>, which creates <code>outbox/</code> if needed and writes <code>outbox/report-2026-03-14.json</code>.</div></li>
+  <li><div>Error line: <code>export failed after 4 attempts; report saved to outbox/report-2026-03-14.json</code>. <code>export_daily</code> returns <code>False</code>; the scheduler shows the run as failed.</div></li>
+  <li><div>In the morning an operator sees the failed run, finds the file named in the error line and sends it once the service is back.</div></li>
+</ol>
+
+<h3>D. A different kind of error</h3>
+<ol class="steps">
+  <li><div>Suppose an order has no amount and <code>build_report</code> raises an error while adding up. This happens before any sending, so <code>send_with_retry</code> is never reached.</div></li>
+  <li><div>The error is not a <code>SendError</code>, so nothing catches it: the job stops and the scheduler logs the error. That is deliberate — repeating a bug would not help, and hiding it would.</div></li>
+</ol>
+
+<h3>E. The outbox cannot be written</h3>
+<ol class="steps">
+  <li><div>As in C, all four attempts fail; then <code>save_to_outbox</code> tries to write the file, but the disk is full.</div></li>
+  <li><div><code>open</code> raises an error that nothing catches; the job stops, the scheduler logs it, and that night's report is lost — the one case the change does not cover (see <a href="#limits">Known limits</a>).</div></li>
+</ol>
+
+<h2 id="limits">10. Known limits</h2>
+<div class="note warn"><p><b>Outbox files are not re-sent automatically.</b> Someone has to notice the error line and send the file by hand. The change keeps reports from being lost; it does not deliver them later on its own.</p></div>
+<div class="note warn"><p><b>If the outbox cannot be written,</b> for example because the disk is full, <code>save_to_outbox</code> raises an error and that night's report is lost as before (scenario E). The scheduler's own failure log will show it.</p></div>
+<div class="note"><p><b>The job can now take up to about a minute</b> (54 s) instead of at most 10 seconds when the service is unreachable. The scheduler allows 15 minutes per job, so this does not collide with anything.</p></div>
+
+<h2 id="status">11. Verification status</h2>
+<div class="status">
+  <div><b class="ok">Unit tests: 4/4 passed</b>pytest; retry rule 3/3, outbox 1/1.</div>
+  <div><b class="ok">Lint: no findings</b>ruff (a tool that checks code style and common mistakes) on <code>exporter/</code> and <code>tests/</code>.</div>
+  <div><b class="open">Test system: open</b>Not yet run against the accounting service's test instance during its restart window — the real-world version of scenario B.</div>
+</div>
+<p class="cap">This is the example page of the explain-changes skill. The project, the issue and the results are invented; the code is in <code>tests/fixtures/reference-example</code>.</p>
+</main>
+</div>
+<script>
+/* Hanging indent for wrapped listing lines: continuation lines start under the line's own code indent. */
+document.querySelectorAll('.listing pre .l').forEach(function (line) {
+  var lead = /^[ \t]*/.exec(line.textContent)[0].replace(/\t/g, '    ').length;
+  if (lead > 0) { line.style.setProperty('--ind', lead + 'ch'); }
+});
+</script>
+<script>
+/* Cross-references: every function named in a <h3 data-fn="name ..."> heading becomes a link
+   wherever the name appears in <main> outside its own section (listings, notes, prose, scenarios);
+   a name that is a plain lowercase word (run, update) only inside <code> or <pre>.
+   A click on such a link, or on a hand-written in-page link inside <main>, jumps to the target
+   and shows the "Back" pop-up; it returns to the clicked link. The pop-up texts follow
+   <html lang="..."> (English when the language is not in the table). */
+(function () {
+  var main = document.querySelector('main');
+  if (!main) { return; }
+  var STRINGS = {
+    en: { go: 'Go to explanation: ', region: 'Return to where you were', back: '← Back',
+          close: 'Close', here: 'Where you were', steps: ' steps' },
+    tr: { go: 'Açıklamasına git: ', region: 'Kaldığın yere dön', back: '← Geri dön',
+          close: 'Kapat', here: 'Kaldığın yer', steps: ' adım' }
+  };
+  var T = STRINGS[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || STRINGS.en;
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var PLAIN = /^[a-z][a-z0-9]*$/;
+  var defs = {};
+  main.querySelectorAll('h3[data-fn]').forEach(function (h) {
+    var names = h.getAttribute('data-fn').split(/\s+/).filter(Boolean);
+    if (!h.id && names.length) { h.id = 'fn-' + names[0]; }
+    names.forEach(function (n) { if (!defs[n]) { defs[n] = h; } });
+  });
+  var names = Object.keys(defs).sort(function (a, b) { return b.length - a.length; });
+  var re = names.length ? new RegExp('(^|[^\\w$])(' + names.map(esc).join('|') + ')(?![\\w$])', 'g') : null;
+  var label = function (h) { return h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; };
+
+  function linkify(root, own, from) {
+    root.querySelectorAll('a[href^="#"]').forEach(function (a) { a.setAttribute('data-from', from); });
+    if (!re) { return; }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (t) {
+        return t.parentNode.closest('a, .co, svg, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) { nodes.push(walker.currentNode); }
+    nodes.forEach(function (t) {
+      var s = t.nodeValue, last = 0, m, frag = null;
+      var inCode = !!t.parentNode.closest('code, pre');
+      re.lastIndex = 0;
+      while ((m = re.exec(s)) !== null) {
+        var target = defs[m[2]], start = m.index + m[1].length;
+        if (target === own) { continue; }
+        /* A name that is also an everyday word (run, update) links only inside code. */
+        if (!inCode && PLAIN.test(m[2])) { continue; }
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(s.slice(last, start)));
+        var a = document.createElement('a');
+        a.className = 'xref';
+        a.href = '#' + target.id;
+        a.textContent = m[2];
+        a.title = T.go + label(target);
+        a.setAttribute('data-from', from);
+        frag.appendChild(a);
+        last = start + m[2].length;
+      }
+      if (frag) {
+        frag.appendChild(document.createTextNode(s.slice(last)));
+        t.parentNode.replaceChild(frag, t);
+      }
+    });
+  }
+
+  var own = null, from = '';
+  Array.prototype.forEach.call(main.children, function (el) {
+    if (/^H[12]$/.test(el.tagName)) { own = null; from = label(el); return; }
+    if (el.tagName === 'H3') { own = el.hasAttribute('data-fn') ? el : null; from = label(el); return; }
+    linkify(el, own, from);
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stack = [];
+  var box = document.createElement('div');
+  box.className = 'xref-back';
+  box.hidden = true;
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', T.region);
+  box.innerHTML = '<button type="button" class="go"><b></b><span></span></button>' +
+                  '<button type="button" class="x">×</button>';
+  box.querySelector('.go b').textContent = T.back;
+  box.querySelector('.x').setAttribute('aria-label', T.close);
+  box.querySelector('.x').title = T.close;
+  document.body.appendChild(box);
+  var where = box.querySelector('.go span');
+
+  function flash(el) {
+    el.classList.remove('xref-hit');
+    void el.offsetWidth;
+    el.classList.add('xref-hit');
+  }
+  function show() {
+    box.hidden = stack.length === 0;
+    if (stack.length) {
+      var top = stack[stack.length - 1];
+      where.textContent = (top.from ? top.from : T.here) + (stack.length > 1 ? ' · ' + stack.length + T.steps : '');
+    }
+  }
+  main.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"][data-from]');
+    if (!a) { return; }
+    var target = document.getElementById(a.hash.slice(1));
+    if (!target) { return; }
+    e.preventDefault();
+    stack.push({ el: a, from: a.getAttribute('data-from') });
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    flash(target);
+    show();
+  });
+  box.querySelector('.go').addEventListener('click', function () {
+    var top = stack.pop();
+    if (top) {
+      top.el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      flash(top.el);
+      top.el.focus({ preventScroll: true });
+    }
+    show();
+  });
+  box.querySelector('.x').addEventListener('click', function () { stack = []; show(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && stack.length) { box.querySelector('.go').click(); }
+  });
+})();
+</script>
+</body>
+</html>

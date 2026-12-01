@@ -1,0 +1,2 @@
+# Keep line endings stable on every OS: the tests compare pages with fixture diffs.
+* text=auto eol=lf

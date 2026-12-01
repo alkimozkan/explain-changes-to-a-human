@@ -1,0 +1,149 @@
+<!-- explain-changes HTML mode: cross-references. Source of the style and script blocks that
+     assets/template.html and assets/reference-*.html contain verbatim (tests/test_check_page.py
+     keeps all three identical; change them here and copy them over). The only input on a page
+     is the data-fn attribute on the function h3 headings. -->
+<style>
+/* cross-references (HTML mode): function names link to their explanation; a side pop-up returns to the call site */
+main h3[data-fn] { scroll-margin-top: 24px; }
+a.xref { color: inherit; text-decoration: underline dotted var(--led); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
+a.xref:hover, a.xref:focus-visible { color: var(--led); text-decoration-style: solid; }
+.xref-hit { animation: xref-hit 1.8s ease-out; border-radius: 4px; }
+@keyframes xref-hit { 0%, 35% { background: var(--amber-soft); box-shadow: 0 0 0 4px var(--amber-soft); } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+.xref-back { position: fixed; z-index: 10; bottom: max(20px, env(safe-area-inset-bottom, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: stretch; max-width: 17rem; background: var(--panel); color: var(--ink); border: 1px solid var(--led); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); font-family: var(--font-body); }
+.xref-back[hidden] { display: none; }
+.xref-back button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.xref-back .go { display: grid; gap: 2px; text-align: left; padding: 10px 12px 10px 14px; min-width: 0; }
+.xref-back .go b { font-family: var(--font-display); font-size: 1.02rem; color: var(--led); }
+.xref-back .go span { font-size: 13px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.xref-back .x { padding: 0 12px; border-left: 1px solid var(--line); color: var(--muted); font-size: 18px; }
+.xref-back button:hover b, .xref-back .x:hover { color: var(--ink); }
+.xref-back button:focus-visible { outline: 2px solid var(--led); outline-offset: -2px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .xref-hit { animation: none; outline: 2px solid var(--amber); } }
+</style>
+
+<script>
+/* Cross-references: every function named in a <h3 data-fn="name ..."> heading becomes a link
+   wherever the name appears in <main> outside its own section (listings, notes, prose, scenarios);
+   a name that is a plain lowercase word (run, update) only inside <code> or <pre>.
+   A click on such a link, or on a hand-written in-page link inside <main>, jumps to the target
+   and shows the "Back" pop-up; it returns to the clicked link. The pop-up texts follow
+   <html lang="..."> (English when the language is not in the table). */
+(function () {
+  var main = document.querySelector('main');
+  if (!main) { return; }
+  var STRINGS = {
+    en: { go: 'Go to explanation: ', region: 'Return to where you were', back: '← Back',
+          close: 'Close', here: 'Where you were', steps: ' steps' },
+    tr: { go: 'Açıklamasına git: ', region: 'Kaldığın yere dön', back: '← Geri dön',
+          close: 'Kapat', here: 'Kaldığın yer', steps: ' adım' }
+  };
+  var T = STRINGS[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || STRINGS.en;
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var PLAIN = /^[a-z][a-z0-9]*$/;
+  var defs = {};
+  main.querySelectorAll('h3[data-fn]').forEach(function (h) {
+    var names = h.getAttribute('data-fn').split(/\s+/).filter(Boolean);
+    if (!h.id && names.length) { h.id = 'fn-' + names[0]; }
+    names.forEach(function (n) { if (!defs[n]) { defs[n] = h; } });
+  });
+  var names = Object.keys(defs).sort(function (a, b) { return b.length - a.length; });
+  var re = names.length ? new RegExp('(^|[^\\w$])(' + names.map(esc).join('|') + ')(?![\\w$])', 'g') : null;
+  var label = function (h) { return h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; };
+
+  function linkify(root, own, from) {
+    root.querySelectorAll('a[href^="#"]').forEach(function (a) { a.setAttribute('data-from', from); });
+    if (!re) { return; }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (t) {
+        return t.parentNode.closest('a, .co, svg, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) { nodes.push(walker.currentNode); }
+    nodes.forEach(function (t) {
+      var s = t.nodeValue, last = 0, m, frag = null;
+      var inCode = !!t.parentNode.closest('code, pre');
+      re.lastIndex = 0;
+      while ((m = re.exec(s)) !== null) {
+        var target = defs[m[2]], start = m.index + m[1].length;
+        if (target === own) { continue; }
+        /* A name that is also an everyday word (run, update) links only inside code. */
+        if (!inCode && PLAIN.test(m[2])) { continue; }
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(s.slice(last, start)));
+        var a = document.createElement('a');
+        a.className = 'xref';
+        a.href = '#' + target.id;
+        a.textContent = m[2];
+        a.title = T.go + label(target);
+        a.setAttribute('data-from', from);
+        frag.appendChild(a);
+        last = start + m[2].length;
+      }
+      if (frag) {
+        frag.appendChild(document.createTextNode(s.slice(last)));
+        t.parentNode.replaceChild(frag, t);
+      }
+    });
+  }
+
+  var own = null, from = '';
+  Array.prototype.forEach.call(main.children, function (el) {
+    if (/^H[12]$/.test(el.tagName)) { own = null; from = label(el); return; }
+    if (el.tagName === 'H3') { own = el.hasAttribute('data-fn') ? el : null; from = label(el); return; }
+    linkify(el, own, from);
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stack = [];
+  var box = document.createElement('div');
+  box.className = 'xref-back';
+  box.hidden = true;
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', T.region);
+  box.innerHTML = '<button type="button" class="go"><b></b><span></span></button>' +
+                  '<button type="button" class="x">×</button>';
+  box.querySelector('.go b').textContent = T.back;
+  box.querySelector('.x').setAttribute('aria-label', T.close);
+  box.querySelector('.x').title = T.close;
+  document.body.appendChild(box);
+  var where = box.querySelector('.go span');
+
+  function flash(el) {
+    el.classList.remove('xref-hit');
+    void el.offsetWidth;
+    el.classList.add('xref-hit');
+  }
+  function show() {
+    box.hidden = stack.length === 0;
+    if (stack.length) {
+      var top = stack[stack.length - 1];
+      where.textContent = (top.from ? top.from : T.here) + (stack.length > 1 ? ' · ' + stack.length + T.steps : '');
+    }
+  }
+  main.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"][data-from]');
+    if (!a) { return; }
+    var target = document.getElementById(a.hash.slice(1));
+    if (!target) { return; }
+    e.preventDefault();
+    stack.push({ el: a, from: a.getAttribute('data-from') });
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    flash(target);
+    show();
+  });
+  box.querySelector('.go').addEventListener('click', function () {
+    var top = stack.pop();
+    if (top) {
+      top.el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      flash(top.el);
+      top.el.focus({ preventScroll: true });
+    }
+    show();
+  });
+  box.querySelector('.x').addEventListener('click', function () { stack = []; show(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && stack.length) { box.querySelector('.go').click(); }
+  });
+})();
+</script>

@@ -1,0 +1,108 @@
+# explain-changes-to-humans
+
+A Claude Code skill that turns your uncommitted git changes — or a branch or pull request — into
+**one plain-language page for people who do not read code**: a manager, a tester, a reviewer, a
+new teammate, an auditor.
+
+Every changed function is shown as a `+`/`−` listing with numbered callouts, and every callout has
+a note saying what the line does and *why*. Around the code the page adds a glossary, a
+big-picture flow, step-by-step scenarios, known limits and the verification status. A bundled
+checker proves that **every changed code line is on the page** — nothing is quietly summarised
+away.
+
+Example pages (the same invented change at three levels):
+[`low`](skills/explain-changes/assets/reference-low.html) ·
+[`medium`](skills/explain-changes/assets/reference-medium.html) ·
+[`high`](skills/explain-changes/assets/reference-high.html)
+— download and open them in a browser.
+
+## What makes it different
+
+- **Complete by construction.** `check_page.py` compares the page with the diff, file by file, and
+  fails if a changed code line is missing, a callout has no note, or the layout would scroll
+  sideways. Comments, docstrings, whitespace-only changes and pure renames are recognised and not
+  demanded; deleted, binary, generated and vendored files are listed so the page can summarise
+  them in a table.
+- **Written for humans, not for reviewers of AI code.** No review findings, no suggestions — the
+  page explains what the change does, in the reader's terms.
+- **Three explanation levels.** `low` (the gist), `medium` (default), `high` (for readers with no
+  programming background: basic terms, worked examples with real values).
+- **Any language, any spoken language.** The checker knows the comment syntax of ~90 file
+  extensions (C family, Python, shell, Ruby, Lua, SQL, …). The page is written in the language you
+  ask in; fixed texts exist in English and Turkish and are easy to add.
+- **One self-contained HTML file.** Light and dark theme, phone-friendly, clickable function names
+  that jump to their explanation with a "Back" button — no server, no build step.
+
+## Install
+
+As a plugin (Claude Code):
+
+```text
+/plugin marketplace add alkimozkan/explain-changes-to-humans
+/plugin install explain-changes-to-humans@explain-changes-to-humans
+```
+
+Or copy the skill folder by hand:
+
+```bash
+cp -r skills/explain-changes ~/.claude/skills/
+```
+
+Requirements: git and Python 3.8+ (standard library only).
+
+## Use
+
+Ask in your own words, in the repository you are working in:
+
+```text
+Explain my uncommitted changes as an HTML page.
+Write a brief code guide for this branch against main.
+/explain-changes high
+```
+
+The skill collects the changes (`check_page.py --list`), reads the changed functions and their
+callers, writes the page from `assets/template.html`, runs the checks until they pass, and opens
+the file (HTML mode) or publishes it as a private Artifact where that tool exists.
+
+For a branch or pull request it compares with the merge-base:
+`--base "$(git merge-base origin/main HEAD)"`. Changes above ~1500 code lines are split into
+several pages by directory.
+
+## The checker on its own
+
+```bash
+python3 skills/explain-changes/scripts/check_page.py --list                 # what a page must cover
+python3 skills/explain-changes/scripts/check_page.py page.html --xref       # check a page
+python3 skills/explain-changes/scripts/check_page.py page.html --json       # missing lines per file
+```
+
+Options: `--base REV`, `--ext EXT`, `--only GLOB`, `--exclude GLOB`, `--include-generated`.
+Exit codes: 0 OK, 1 problems, 2 usage error, 3 unresolved merge conflict.
+
+## Privacy
+
+- In HTML mode the page stays on your machine. In Artifact mode it is published privately and
+  shared only if you share it.
+- The page loads three fonts from Google Fonts. Delete the three marked lines in the page head for
+  a page that makes no third-party request; it then uses system fonts.
+- Secrets in changed lines are shown as `•••`; the checker accepts the redacted line.
+
+## Development
+
+```bash
+cd skills/explain-changes
+python3 -m unittest discover -s tests
+```
+
+The tests build throwaway git repositories and run the scripts as a user would, including a check
+that the three example pages pass their own checks against the fixture project in
+`tests/fixtures/reference-example`.
+
+## License
+
+MIT — see [LICENSE](LICENSE). The fonts loaded by the pages (Bricolage Grotesque, Source Sans 3,
+JetBrains Mono) are under the SIL Open Font License.
+
+---
+
+Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.

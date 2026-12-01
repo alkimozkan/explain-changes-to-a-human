@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{Topic}} Code Guide</title>
+<!-- explain-changes page template. Keep the head, both style blocks and both scripts as they
+     are; replace every placeholder in double curly braces and repeat the marked blocks as needed. In Artifact
+     mode the xref style/script may stay (they do nothing without data-fn headings).
+     assets/reference-{low,medium,high}.html show the same finished page at each explanation
+     level. -->
+<!-- Fonts (SIL Open Font License) from Google Fonts. Delete these three lines for a page that
+     loads nothing from the internet (offline, no third-party request); the font stacks in the
+     style block fall back to system fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column with a sticky contents rail on wide screens; every code block is followed by its numbered line notes. */
+:root {
+  --bg: #f2f4f3;
+  --panel: #ffffff;
+  --ink: #18221f;
+  --muted: #56635e;
+  --line: #d5dcd9;
+  --led: #0f7b5a;
+  --led-soft: #dcefe7;
+  --amber: #a86a12;
+  --amber-soft: #f6ead5;
+  --red: #b3372b;
+  --red-soft: #f8e1de;
+  --add-bg: #ddf1e7;
+  --add-ink: #0b5e43;
+  --del-bg: #f8e1de;
+  --del-ink: #8f2a20;
+  --code-bg: #e9eeec;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816; --panel: #1a2220; --ink: #e3ebe7; --muted: #9aaba4; --line: #2e3a36;
+    --led: #3ccf97; --led-soft: #173b2e; --amber: #e2a94b; --amber-soft: #3a2d16;
+    --red: #ef7b6e; --red-soft: #3e1f1b; --add-bg: #17372a; --add-ink: #7fe0b6;
+    --del-bg: #40211d; --del-ink: #f4a196; --code-bg: #1f2826; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816; --panel: #1a2220; --ink: #e3ebe7; --muted: #9aaba4; --line: #2e3a36;
+  --led: #3ccf97; --led-soft: #173b2e; --amber: #e2a94b; --amber-soft: #3a2d16;
+  --red: #ef7b6e; --red-soft: #3e1f1b; --add-bg: #17372a; --add-ink: #7fe0b6;
+  --del-bg: #40211d; --del-ink: #f4a196; --code-bg: #1f2826; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow-y: auto; }
+nav.toc p { font-family: var(--font-display); font-weight: 700; margin: 0 0 8px; }
+nav.toc ol { margin: 0; padding-left: 20px; display: grid; gap: 3px; color: var(--muted); }
+nav.toc ol ol { margin-top: 3px; font-size: 13px; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--led); text-decoration: underline; }
+/* one even column: prose, notes and code listings share the full width, so long code lines fit on one line */
+main { min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.3rem; margin: 0 0 12px; }
+h2 { font-size: 1.6rem; margin: 60px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.22rem; margin: 36px 0 8px; }
+h3 code { font-size: .9em; }
+p { margin: 0 0 14px; }
+.lede { font-size: 1.15rem; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+a { color: var(--led); }
+a:focus-visible { outline: 2px solid var(--led); outline-offset: 2px; }
+ul, ol { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 4px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--led); margin-bottom: 6px; }
+.file { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: -4px 0 12px; overflow-wrap: anywhere; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 6px; }
+.tag.new { background: var(--led-soft); color: var(--led); }
+.tag.chg { background: var(--amber-soft); color: var(--amber); }
+
+/* code listings */
+.listing { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--code-bg); }
+.listing .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 6px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--panel); }
+.listing pre { margin: 0; padding: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.2px; line-height: 1.6; color: var(--ink); tab-size: 4; }
+/* long lines wrap instead of scrolling; the continuation hangs 2ch past the line's own indent (--ind, set by the script at the end of the page) */
+.listing pre .l { display: inline-block; width: 100%; box-sizing: border-box; vertical-align: top; padding: 0 14px 0 calc(10px + 1.6em + var(--ind, 0ch) + 2ch); text-indent: calc(-1.6em - var(--ind, 0ch) - 2ch); border-left: 4px solid transparent; }
+.listing pre .l::before { content: ""; display: inline-block; width: 1.6em; text-indent: 0; font-weight: 700; text-align: center; text-decoration: none; }
+.listing pre .co { text-indent: 0; }
+.listing pre .add::before { content: "+"; }
+.listing pre .del::before { content: "\2212"; }
+.listing pre .add { background: var(--add-bg); color: var(--add-ink); border-left: 4px solid var(--add-ink); }
+.listing pre .del { background: var(--del-bg); color: var(--del-ink); text-decoration: line-through; text-decoration-thickness: 1.5px; border-left: 4px dashed var(--del-ink); }
+.listing pre .c { color: var(--muted); }
+.listing pre .add .c { color: inherit; opacity: .8; }
+.co { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11px; font-weight: 600; margin-left: 10px; vertical-align: 1px; font-style: normal; text-decoration: none; }
+.notes { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+.notes li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 10px; margin: 0; }
+.notes li > .co { margin: 3px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-grid; place-items: center; min-width: 4.2rem; height: 1.6rem; padding: 0 8px; border-radius: 3px; font-family: var(--font-mono); font-style: normal; font-weight: 700; font-size: 13px; }
+.sw.add { background: var(--add-bg); color: var(--add-ink); border-left: 4px solid var(--add-ink); }
+.sw.del { background: var(--del-bg); color: var(--del-ink); border-left: 4px dashed var(--del-ink); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--led); padding: 12px 16px; border-radius: 6px; margin: 0 0 16px; }
+.note.warn { border-left-color: var(--amber); }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.gloss { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); margin-bottom: 16px; }
+.gloss dt, .gloss dd { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); }
+.gloss dt:first-of-type, .gloss dt:first-of-type + dd { border-top: none; }
+.gloss dt { font-weight: 700; background: var(--code-bg); }
+.figure { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 0 0 16px; overflow-x: auto; }
+.figure svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.cap { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.tbl { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--code-bg); font-weight: 700; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 10px; margin: 0; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-weight: 600; color: var(--led); background: var(--led-soft); border-radius: 999px; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; font-size: 13px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; margin: 0 0 16px; }
+.lane { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lane-h { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+.box { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; background: var(--bg); display: grid; gap: 3px; min-width: 0; }
+.box code { background: none; padding: 0; font-size: 14px; font-weight: 600; }
+.box span { font-size: 15px; color: var(--muted); line-height: 1.4; }
+.box.hl { border-color: var(--led); background: var(--led-soft); }
+.box.yield { border-color: var(--red); background: var(--red-soft); margin-top: 10px; }
+.arr { text-align: center; color: var(--muted); font-size: 15px; line-height: 1.3; }
+.bridge { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; font-size: 14px; color: var(--muted); max-width: 9.5rem; }
+.bridge b { font-size: 28px; line-height: 1; color: var(--led); }
+.bridge code { font-size: 12.5px; }
+@media (max-width: 760px) { .flow { grid-template-columns: minmax(0, 1fr); } .bridge { max-width: none; } .bridge b { transform: rotate(90deg); } }
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; margin-bottom: 16px; }
+.status div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.status b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.status .ok { color: var(--led); }
+.status .open { color: var(--amber); }
+/* below 1200px the contents rail moves above the text, so the code column keeps its width */
+@media (max-width: 1200px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav.toc { position: static; margin-bottom: 24px; max-height: none; }
+  h1 { font-size: 1.9rem; }
+  .gloss { grid-template-columns: minmax(0, 1fr); }
+  .gloss dd { border-top: none; padding-top: 0; }
+}
+</style>
+<style>
+/* cross-references (HTML mode): function names link to their explanation; a side pop-up returns to the call site */
+main h3[data-fn] { scroll-margin-top: 24px; }
+a.xref { color: inherit; text-decoration: underline dotted var(--led); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
+a.xref:hover, a.xref:focus-visible { color: var(--led); text-decoration-style: solid; }
+.xref-hit { animation: xref-hit 1.8s ease-out; border-radius: 4px; }
+@keyframes xref-hit { 0%, 35% { background: var(--amber-soft); box-shadow: 0 0 0 4px var(--amber-soft); } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+.xref-back { position: fixed; z-index: 10; bottom: max(20px, env(safe-area-inset-bottom, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: stretch; max-width: 17rem; background: var(--panel); color: var(--ink); border: 1px solid var(--led); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); font-family: var(--font-body); }
+.xref-back[hidden] { display: none; }
+.xref-back button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.xref-back .go { display: grid; gap: 2px; text-align: left; padding: 10px 12px 10px 14px; min-width: 0; }
+.xref-back .go b { font-family: var(--font-display); font-size: 1.02rem; color: var(--led); }
+.xref-back .go span { font-size: 13px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.xref-back .x { padding: 0 12px; border-left: 1px solid var(--line); color: var(--muted); font-size: 18px; }
+.xref-back button:hover b, .xref-back .x:hover { color: var(--ink); }
+.xref-back button:focus-visible { outline: 2px solid var(--led); outline-offset: -2px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .xref-hit { animation: none; outline: 2px solid var(--amber); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="{{Contents}}">
+  <p>{{Contents}}</p>
+  <ol>
+    <li><a href="#why">{{Why this change?}}</a></li>
+    <li><a href="#concepts">{{A few concepts first}}</a></li>
+    <li><a href="#picture">{{The big picture}}</a></li>
+    <!-- one entry per file section, with one sub-entry per function -->
+    <li><a href="#f1">{{file name}}</a>
+      <ol>
+        <li><a href="#f1-a">{{function name}}</a></li>
+      </ol></li>
+    <li><a href="#summarised">{{Not explained line by line}}</a></li>
+    <li><a href="#scenarios">{{Scenarios}}</a></li>
+    <li><a href="#limits">{{Known limits}}</a></li>
+    <li><a href="#status">{{Verification status}}</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="eyebrow">{{ticket / issue / requirement IDs, or the branch name}}</div>
+<h1>{{Topic}}: {{uncommitted code changes}}</h1>
+<p class="lede">{{2–3 sentences: the effect in the reader's terms.}} {{This page shows the code function by function and explains every important line.}}</p>
+
+<div class="legend" aria-label="{{Code notation}}">
+  <span><i class="sw add">+ {{code}}</i> {{added line: + in front, solid bar on the left}}</span>
+  <span><i class="sw del">− {{code}}</i> {{removed line: − in front, dashed bar on the left, struck through}}</span>
+  <span><i class="co">1</i> {{line explained below}}</span>
+  <span>{{Uncoloured lines are unchanged context. …}}</span>
+  <span>{{Explanation level}}: <b>{{medium}}</b></span>
+</div>
+
+<h2 id="why">1. {{Why this change?}}</h2>
+<p>{{The problem or requirement in plain words.}}</p>
+<ul>
+  <li>{{What the change does, with the key numbers in <b>bold</b>.}}</li>
+</ul>
+
+<h2 id="concepts">2. {{A few concepts first}}</h2>
+<dl class="gloss">
+  <dt>{{term}}</dt>
+  <dd>{{one or two plain sentences}}</dd>
+</dl>
+
+<h2 id="picture">3. {{The big picture}}</h2>
+<p>{{Who decides, who acts, what crosses between them.}}</p>
+<div class="flow">
+  <div class="lane">
+    <div class="lane-h">{{part that decides}}</div>
+    <div class="box"><code>{{function()}}</code><span>{{what it does}}</span></div>
+    <div class="arr">↓</div>
+    <div class="box hl"><code>{{new function()}}</code><span>{{what it does}}</span></div>
+    <div class="box yield"><code>{{failure path()}}</code><span>{{when and what happens}}</span></div>
+  </div>
+  <div class="bridge"><b>→</b><code>{{what crosses}}</code><span>{{when}}</span></div>
+  <div class="lane">
+    <div class="lane-h">{{part that acts}}</div>
+    <div class="box"><code>{{function()}}</code><span>{{what it does}}</span></div>
+  </div>
+</div>
+<!-- optional, only for a timeline or before/after the flow cannot show:
+<figure class="figure">
+<svg viewBox="0 0 640 210" role="img" aria-label="{{what the figure shows}}" xmlns="http://www.w3.org/2000/svg"> … </svg>
+<figcaption class="cap">{{caption}}</figcaption>
+</figure> -->
+
+<!-- ===== one h2 per changed file (or group of files with the same change) ===== -->
+<h2 id="f1">4. <code>{{file name}}</code> <span class="tag chg">{{changed}}</span></h2>
+<!-- new file: <span class="tag new">{{new file}}</span> -->
+<div class="file">{{path/to/file}}</div>
+<p>{{One paragraph: the role of the file.}}</p>
+
+<!-- one h3 per changed function; constants and variables first (no data-fn on those) -->
+<h3 id="f1-a" data-fn="{{function_name}}"><code>{{function_name}}()</code>: {{what it does}}</h3>
+<div class="listing"><div class="head"><span>{{file name}}</span><span>{{line N, new}}</span></div><pre>
+<span class="l">{{unchanged context line}}</span>
+<span class="l del">{{removed line}}</span>
+<span class="l add">{{added line}}<i class="co">1</i></span>
+<span class="l">    <span class="c">{{# … unchanged code shortened …}}</span></span>
+</pre></div>
+<ol class="notes">
+  <li><i class="co">1</i><div>{{What the line does at run time and why.}}</div></li>
+</ol>
+
+<!-- test files: no listing, a table -->
+<div class="tbl"><table>
+  <thead><tr><th>{{Test}}</th><th>{{What it proves}}</th></tr></thead>
+  <tbody>
+    <tr><td><code>{{test_name}}</code></td><td>{{the concrete values it checks}}</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="summarised">{{N}}. {{Not explained line by line}}</h2>
+<div class="tbl"><table>
+  <thead><tr><th>{{File}}</th><th>{{Why}}</th><th>{{What changed}}</th></tr></thead>
+  <tbody>
+    <tr><td><code>{{path}}</code></td><td>{{deleted / binary / generated / tests …}}</td><td>{{one sentence}}</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="scenarios">{{N}}. {{Scenarios: which lines run, in order?}}</h2>
+<h3>A. {{normal path}}</h3>
+<ol class="steps">
+  <li><div>{{function_name}} {{does …}}</div></li>
+</ol>
+
+<h2 id="limits">{{N}}. {{Known limits}}</h2>
+<div class="note warn"><p><b>{{limit}}.</b> {{explanation}}</p></div>
+<div class="note"><p><b>{{neutral context}}.</b> {{explanation}}</p></div>
+
+<h2 id="status">{{N}}. {{Verification status}}</h2>
+<div class="status">
+  <div><b class="ok">{{done: tests N/N}}</b>{{details}}</div>
+  <div><b class="open">{{open item}}</b>{{details}}</div>
+</div>
+</main>
+</div>
+<script>
+/* Hanging indent for wrapped listing lines: continuation lines start under the line's own code indent. */
+document.querySelectorAll('.listing pre .l').forEach(function (line) {
+  var lead = /^[ \t]*/.exec(line.textContent)[0].replace(/\t/g, '    ').length;
+  if (lead > 0) { line.style.setProperty('--ind', lead + 'ch'); }
+});
+</script>
+<script>
+/* Cross-references: every function named in a <h3 data-fn="name ..."> heading becomes a link
+   wherever the name appears in <main> outside its own section (listings, notes, prose, scenarios);
+   a name that is a plain lowercase word (run, update) only inside <code> or <pre>.
+   A click on such a link, or on a hand-written in-page link inside <main>, jumps to the target
+   and shows the "Back" pop-up; it returns to the clicked link. The pop-up texts follow
+   <html lang="..."> (English when the language is not in the table). */
+(function () {
+  var main = document.querySelector('main');
+  if (!main) { return; }
+  var STRINGS = {
+    en: { go: 'Go to explanation: ', region: 'Return to where you were', back: '← Back',
+          close: 'Close', here: 'Where you were', steps: ' steps' },
+    tr: { go: 'Açıklamasına git: ', region: 'Kaldığın yere dön', back: '← Geri dön',
+          close: 'Kapat', here: 'Kaldığın yer', steps: ' adım' }
+  };
+  var T = STRINGS[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || STRINGS.en;
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var PLAIN = /^[a-z][a-z0-9]*$/;
+  var defs = {};
+  main.querySelectorAll('h3[data-fn]').forEach(function (h) {
+    var names = h.getAttribute('data-fn').split(/\s+/).filter(Boolean);
+    if (!h.id && names.length) { h.id = 'fn-' + names[0]; }
+    names.forEach(function (n) { if (!defs[n]) { defs[n] = h; } });
+  });
+  var names = Object.keys(defs).sort(function (a, b) { return b.length - a.length; });
+  var re = names.length ? new RegExp('(^|[^\\w$])(' + names.map(esc).join('|') + ')(?![\\w$])', 'g') : null;
+  var label = function (h) { return h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; };
+
+  function linkify(root, own, from) {
+    root.querySelectorAll('a[href^="#"]').forEach(function (a) { a.setAttribute('data-from', from); });
+    if (!re) { return; }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (t) {
+        return t.parentNode.closest('a, .co, svg, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) { nodes.push(walker.currentNode); }
+    nodes.forEach(function (t) {
+      var s = t.nodeValue, last = 0, m, frag = null;
+      var inCode = !!t.parentNode.closest('code, pre');
+      re.lastIndex = 0;
+      while ((m = re.exec(s)) !== null) {
+        var target = defs[m[2]], start = m.index + m[1].length;
+        if (target === own) { continue; }
+        /* A name that is also an everyday word (run, update) links only inside code. */
+        if (!inCode && PLAIN.test(m[2])) { continue; }
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(s.slice(last, start)));
+        var a = document.createElement('a');
+        a.className = 'xref';
+        a.href = '#' + target.id;
+        a.textContent = m[2];
+        a.title = T.go + label(target);
+        a.setAttribute('data-from', from);
+        frag.appendChild(a);
+        last = start + m[2].length;
+      }
+      if (frag) {
+        frag.appendChild(document.createTextNode(s.slice(last)));
+        t.parentNode.replaceChild(frag, t);
+      }
+    });
+  }
+
+  var own = null, from = '';
+  Array.prototype.forEach.call(main.children, function (el) {
+    if (/^H[12]$/.test(el.tagName)) { own = null; from = label(el); return; }
+    if (el.tagName === 'H3') { own = el.hasAttribute('data-fn') ? el : null; from = label(el); return; }
+    linkify(el, own, from);
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stack = [];
+  var box = document.createElement('div');
+  box.className = 'xref-back';
+  box.hidden = true;
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', T.region);
+  box.innerHTML = '<button type="button" class="go"><b></b><span></span></button>' +
+                  '<button type="button" class="x">×</button>';
+  box.querySelector('.go b').textContent = T.back;
+  box.querySelector('.x').setAttribute('aria-label', T.close);
+  box.querySelector('.x').title = T.close;
+  document.body.appendChild(box);
+  var where = box.querySelector('.go span');
+
+  function flash(el) {
+    el.classList.remove('xref-hit');
+    void el.offsetWidth;
+    el.classList.add('xref-hit');
+  }
+  function show() {
+    box.hidden = stack.length === 0;
+    if (stack.length) {
+      var top = stack[stack.length - 1];
+      where.textContent = (top.from ? top.from : T.here) + (stack.length > 1 ? ' · ' + stack.length + T.steps : '');
+    }
+  }
+  main.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"][data-from]');
+    if (!a) { return; }
+    var target = document.getElementById(a.hash.slice(1));
+    if (!target) { return; }
+    e.preventDefault();
+    stack.push({ el: a, from: a.getAttribute('data-from') });
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    flash(target);
+    show();
+  });
+  box.querySelector('.go').addEventListener('click', function () {
+    var top = stack.pop();
+    if (top) {
+      top.el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      flash(top.el);
+      top.el.focus({ preventScroll: true });
+    }
+    show();
+  });
+  box.querySelector('.x').addEventListener('click', function () { stack = []; show(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && stack.length) { box.querySelector('.go').click(); }
+  });
+})();
+</script>
+</body>
+</html>
