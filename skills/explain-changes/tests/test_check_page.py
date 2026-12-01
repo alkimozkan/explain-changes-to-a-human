@@ -357,6 +357,9 @@ class TestReferenceAndTemplate(Base):
             stats[level] = {"max": max(per), "total": sum(per), "gloss": t.count("<dt>"),
                             "scen": len(re.findall(r"<h3>[A-Z]\.", t)), "level": t}
             self.assertIn(f"Explanation level: <b>{level}</b>", t)
+            self.assertIn("The files are explained in this order:", t)      # reading path
+            heads = re.findall(r'<h2 id="[^"]+">\d+\. <code>([^<]+)</code>', t)
+            self.assertEqual(heads[:3], ["config.py", "retry.py", "export.py"], level)
         low, med, high = (stats[l] for l in self.LEVELS)
         self.assertLessEqual(low["max"], 3)
         self.assertLessEqual(med["max"], 8)

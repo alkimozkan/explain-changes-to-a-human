@@ -23,6 +23,7 @@ to English — add a row to its `STRINGS` table to localise it).
 | section 1 | Why this change? | Neden bu değişiklik? |
 | section 2 | A few concepts first | Önce birkaç kavram |
 | section 3 | The big picture | Büyük resim |
+| reading path (end of section 3) | The files are explained in this order: `a` …, `b` …, `c` … | Dosyalar bu sırayla anlatılıyor: `a` …, `b` …, `c` … |
 | tag, new file | new file | yeni dosya |
 | tag, changed file | changed | değişti |
 | listing head | `line 621, new` / `lines 88–120` | `satır 621, yeni` / `satır 88–120` |

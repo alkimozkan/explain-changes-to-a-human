@@ -165,9 +165,18 @@ git diff -M HEAD -- <file>                    # the actual change of one file (o
 6. **3. The big picture** — how the pieces talk at run time: a `.flow` with two `.lane`s and a
    `.bridge` (who decides, who acts, what crosses between them), `.box.hl` for the new pieces,
    `.box.yield` for the failure / "no" path. Add one SVG figure only if a timeline or before/after
-   picture shows something the flow cannot (Step 5).
-7. **One `h2` per changed file** (or a group of files with the same change), numbered, with
-   `<span class="tag new">` / `<span class="tag chg">` (texts from `page-strings.md`) and the path
+   picture shows something the flow cannot (Step 5). End the section with **one sentence that
+   gives the reading path**: the files in the order of the sections below, each with its role in a
+   few words ("The files are explained in this order: `config.py` sets the limits, `retry.py`
+   defines the new rule, `export.py` uses it"; phrase in `page-strings.md`).
+7. **One `h2` per changed file** (or a group of files with the same change), numbered, **in reading
+   order: each section builds only on the sections before it**, so the reader never meets
+   something that is explained later. Default order: settings and constants → new building blocks
+   (helpers, types, rules) → the code that uses them → the entry point (job, handler, main loop).
+   Never alphabetical or in `--list` order. If two files depend on each other, start with the one
+   whose role is easier to grasp. Tests and the "Not explained line by line" table come last. Each
+   section has `<span class="tag new">` / `<span class="tag chg">` (texts from `page-strings.md`)
+   and the path
    in `.file`. A one-paragraph role of the file. Then **one `h3` per changed function, method or
    logical block** (constants, types and variables first). Give every `h3` an `id`; in HTML mode
    also a `data-fn` (Step 4b):

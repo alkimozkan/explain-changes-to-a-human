@@ -304,6 +304,8 @@ a.xref:hover, a.xref:focus-visible { color: var(--led); text-decoration-style: s
 <figcaption class="cap">The worst case, when every attempt fails. The numbers between the dots are the pauses; the numbers under the line are the moments of the attempts. As soon as one attempt succeeds, the exporter stops; the outbox is used only after the fourth failure.</figcaption>
 </figure>
 
+<p>The files are explained in this order: first <code>config.py</code>, where the numbers live; then <code>retry.py</code>, the new "try again" rule, which knows nothing about reports; then <code>export.py</code>, the nightly job that uses the rule. Each section only builds on the ones before it, so you never meet something that is explained later.</p>
+
 <!-- ============================================================ -->
 <h2 id="config">4. <code>config.py</code> <span class="tag chg">changed</span></h2>
 <div class="file">exporter/config.py</div>

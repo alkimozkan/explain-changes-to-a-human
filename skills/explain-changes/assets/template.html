@@ -242,7 +242,9 @@ a.xref:hover, a.xref:focus-visible { color: var(--led); text-decoration-style: s
 <figcaption class="cap">{{caption}}</figcaption>
 </figure> -->
 
-<!-- ===== one h2 per changed file (or group of files with the same change) ===== -->
+<p>{{The files are explained in this order:}} <code>{{first file}}</code> {{its role}}, <code>{{next file}}</code> {{its role}}, …</p>
+
+<!-- ===== one h2 per changed file, in reading order: each builds only on the ones before ===== -->
 <h2 id="f1">4. <code>{{file name}}</code> <span class="tag chg">{{changed}}</span></h2>
 <!-- new file: <span class="tag new">{{new file}}</span> -->
 <div class="file">{{path/to/file}}</div>
