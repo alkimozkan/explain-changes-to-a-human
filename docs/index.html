@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>explain-changes-to-humans</title>
+<meta name="description" content="Example code guides made by the explain-changes-to-humans Claude Code plugin.">
+<style>
+:root {
+  --bg: #f2f4f3; --panel: #ffffff; --ink: #18221f; --muted: #56635e; --line: #d5dcd9;
+  --led: #0f7b5a; --led-soft: #dcefe7;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121816; --panel: #1a2220; --ink: #e3ebe7; --muted: #9aaba4; --line: #2e3a36;
+          --led: #3ccf97; --led-soft: #173b2e; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font);
+       padding: 40px max(16px, env(safe-area-inset-left, 0px)) 64px; }
+main { max-width: 960px; margin: 0 auto; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; }
+.lede { color: var(--muted); font-size: 1.1rem; margin: 0 0 28px; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 14px; margin: 0 0 32px; }
+.levels a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+            padding: 16px 18px; color: inherit; text-decoration: none; }
+.levels a:hover, .levels a:focus-visible { border-color: var(--led); outline: none; }
+.levels b { display: block; font-family: var(--mono); color: var(--led); font-size: 1.05rem; margin-bottom: 4px; }
+.levels span { color: var(--muted); font-size: 15px; }
+figure { margin: 0 0 24px; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+code { font-family: var(--mono); font-size: .9em; background: var(--led-soft); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--led); }
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>explain-changes-to-humans</h1>
+  <p class="lede">A Claude Code plugin that turns uncommitted changes, a branch or a pull request into one
+    plain-language code guide for anyone who did not write the change. Below: the same invented change
+    explained at the three levels.</p>
+
+  <div class="levels">
+    <a href="reference-low.html"><b>low</b><span>For people who read code and want the gist fast.</span></a>
+    <a href="reference-medium.html"><b>medium</b><span>Default. For readers new to this code, its domain or its language.</span></a>
+    <a href="reference-high.html"><b>high</b><span>For readers with no programming background, with worked examples.</span></a>
+  </div>
+
+  <figure>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="images/listing-dark.png">
+      <img src="images/listing-light.png" alt="A changed function shown as a listing with numbered callouts, and one note per callout below it" width="1126" height="639">
+    </picture>
+    <figcaption>Every changed function as a <code>+</code>/<code>−</code> listing; every numbered line has a note saying what it does and why.</figcaption>
+  </figure>
+
+  <p>Source, installation and the checker that proves every changed line is on the page:
+    <a href="https://github.com/alkimozkan/explain-changes-to-humans">github.com/alkimozkan/explain-changes-to-humans</a>.</p>
+
+  <footer>The example project, issue and results are invented. Not affiliated with or endorsed by Anthropic.
+    Claude and Claude Code are trademarks of Anthropic.</footer>
+</main>
+</body>
+</html>

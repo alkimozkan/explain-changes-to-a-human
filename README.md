@@ -17,11 +17,21 @@ big-picture flow, step-by-step scenarios, known limits and the verification stat
 checker proves that **every changed code line is on the page** — nothing is quietly summarised
 away.
 
-Example pages (the same invented change at three levels):
-[`low`](skills/explain-changes/assets/reference-low.html) ·
-[`medium`](skills/explain-changes/assets/reference-medium.html) ·
-[`high`](skills/explain-changes/assets/reference-high.html)
-— download and open them in a browser.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
+  <img src="docs/images/overview-light.png" alt="Top of a code guide: contents rail, title, summary, notation legend and the 'Why this change?' section">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/listing-dark.png">
+  <img src="docs/images/listing-light.png" alt="A changed function as a listing with numbered callouts and one note per callout">
+</picture>
+
+**See the example pages live:** the same invented change at three levels —
+[`low`](https://alkimozkan.github.io/explain-changes-to-humans/reference-low.html) ·
+[`medium`](https://alkimozkan.github.io/explain-changes-to-humans/reference-medium.html) ·
+[`high`](https://alkimozkan.github.io/explain-changes-to-humans/reference-high.html)
+(sources in [`skills/explain-changes/assets/`](skills/explain-changes/assets/)).
 
 ## What makes it different
 
