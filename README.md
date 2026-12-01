@@ -48,7 +48,7 @@ Or copy the skill folder by hand:
 cp -r skills/explain-changes ~/.claude/skills/
 ```
 
-Requirements: git and Python 3.8+ (standard library only).
+Requirements: git and Python 3.10+ (standard library only).
 
 ## Use
 
