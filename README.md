@@ -5,6 +5,12 @@ A Claude Code skill that turns your uncommitted git changes — or a branch or p
 teammate catching up, you before you commit an AI agent's work — and just as well a manager, a
 tester or an auditor who does not read code. The explanation level sets the depth for the reader.
 
+**It makes AI-generated code easy to review.** When an agent has changed a dozen files, reading the
+raw diff is slow and it is easy to wave things through. The code guide walks you through every
+changed function in a sensible reading order and tells you what each important line does and why,
+so you can judge the change instead of reverse-engineering it from the raw diff — and nothing is
+left out.
+
 Every changed function is shown as a `+`/`−` listing with numbered callouts, and every callout has
 a note saying what the line does and *why*. Around the code the page adds a glossary, a
 big-picture flow, step-by-step scenarios, known limits and the verification status. A bundled
@@ -24,9 +30,9 @@ Example pages (the same invented change at three levels):
   sideways. Comments, docstrings, whitespace-only changes and pure renames are recognised and not
   demanded; deleted, binary, generated and vendored files are listed so the page can summarise
   them in a table.
-- **Explains, does not review.** No findings or suggestions on the page — it says what the change
-  does and why, in the reader's terms. Likely bugs the agent notices are reported in the chat, not
-  on the page.
+- **Helps you review; you keep the verdict.** The page explains what the change does and why, in
+  the reader's terms, and carries no findings or suggestions of its own — so the same page can go
+  to a manager. Likely bugs the agent notices while reading are reported to you in the chat.
 - **Three explanation levels.** `low` for people who read code and want the gist fast, `medium`
   (default) for readers new to this code, its domain or its language, `high` for readers with no
   programming background (basic terms, worked examples with real values).
