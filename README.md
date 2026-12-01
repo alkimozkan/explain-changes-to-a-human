@@ -1,8 +1,9 @@
 # explain-changes-to-humans
 
 A Claude Code skill that turns your uncommitted git changes — or a branch or pull request — into
-**one plain-language page for people who do not read code**: a manager, a tester, a reviewer, a
-new teammate, an auditor.
+**one plain-language page for anyone who did not write the change**: a developer reviewing it, a
+teammate catching up, you before you commit an AI agent's work — and just as well a manager, a
+tester or an auditor who does not read code. The explanation level sets the depth for the reader.
 
 Every changed function is shown as a `+`/`−` listing with numbered callouts, and every callout has
 a note saying what the line does and *why*. Around the code the page adds a glossary, a
@@ -23,10 +24,12 @@ Example pages (the same invented change at three levels):
   sideways. Comments, docstrings, whitespace-only changes and pure renames are recognised and not
   demanded; deleted, binary, generated and vendored files are listed so the page can summarise
   them in a table.
-- **Written for humans, not for reviewers of AI code.** No review findings, no suggestions — the
-  page explains what the change does, in the reader's terms.
-- **Three explanation levels.** `low` (the gist), `medium` (default), `high` (for readers with no
-  programming background: basic terms, worked examples with real values).
+- **Explains, does not review.** No findings or suggestions on the page — it says what the change
+  does and why, in the reader's terms. Likely bugs the agent notices are reported in the chat, not
+  on the page.
+- **Three explanation levels.** `low` for people who read code and want the gist fast, `medium`
+  (default) for readers new to this code, its domain or its language, `high` for readers with no
+  programming background (basic terms, worked examples with real values).
 - **Any language, any spoken language.** The checker knows the comment syntax of ~90 file
   extensions (C family, Python, shell, Ruby, Lua, SQL, …). The page is written in the language you
   ask in; fixed texts exist in English and Turkish and are easy to add.

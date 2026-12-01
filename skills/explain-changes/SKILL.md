@@ -1,14 +1,17 @@
 ---
 name: explain-changes
-description: Turn uncommitted git changes (or a branch / PR since a base commit), in any programming language, into one plain-language "code guide" page for readers who do not know the code — managers, testers, reviewers, new teammates. Every changed function is shown as a +/− listing with numbered callouts and notes, plus glossary, big picture, scenarios and verification status; a bundled checker proves every changed code line is on the page. Use when asked to explain, summarize or walk through uncommitted changes, a diff or a branch, or on /explain-changes.
+description: Turn uncommitted git changes (or a branch / PR since a base commit), in any programming language, into one plain-language "code guide" page for anyone who did not write the change — developers reviewing it, teammates catching up, managers, testers, auditors — at a chosen explanation level. Every changed function is shown as a +/− listing with numbered callouts and notes, plus glossary, big picture, scenarios and verification status; a bundled checker proves every changed code line is on the page. Use when asked to explain, summarize or walk through uncommitted changes, a diff or a branch, or on /explain-changes.
 ---
 
 # Explain uncommitted code changes (code guide)
 
-Goal: one page — a **code guide** — that lets someone with no background understand what the
-uncommitted source changes do, why, and how, function by function. The reader may be a new
-teammate, a manager, a tester or a reviewer/auditor. They do not know the programming language,
-this codebase, its domain or its jargon.
+Goal: one page — a **code guide** — that lets anyone who did not write the change understand what
+the uncommitted source changes do, why, and how, function by function. The reader may be a
+developer reviewing the change, a teammate catching up, the author checking an AI agent's work
+before committing, or a manager, tester or auditor who does not read code. The explanation level
+(Step 0) sets how much the page assumes: `low` for readers who read code, `medium` (default) for
+readers new to this codebase, its domain or its language, `high` for readers with no programming
+background.
 
 **When to use:** "explain my uncommitted changes", "what did we change", "walk me through the
 diff", "write a code guide", "explain this branch / PR to a reviewer", "make a page that explains
@@ -62,7 +65,7 @@ change at each level; compare them when unsure how deep to go.
 
 | Aspect | `low` — quick read | `medium` — default | `high` — complete beginner |
 |---|---|---|---|
-| Reader | knows some programming, wants the gist fast | no background in the code, the domain or the language | no programming background at all; reads slowly |
+| Reader | reads code (a reviewer, a teammate, the author), wants the gist fast | new to this codebase, its domain or its language — a developer from elsewhere or a careful non-specialist | no programming background at all; reads slowly |
 | 1. Why | 2–3 sentences + bullets | problem in plain words + bullets with key numbers | as medium, plus what the user / operator would notice before and after |
 | 2. Glossary | domain and project terms only | every term a beginner would not know | as medium, plus the basic language constructs the listings use (function, parameter, return value, `if`, loop, pointer / reference …) |
 | 3. Big picture | the `.flow` only, no figure | `.flow` + at most one or two figures | `.flow` + a figure when a sequence over time exists |
