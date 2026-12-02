@@ -75,22 +75,6 @@ inside `export_daily`.
   <img src="docs/images/xref-light.png" alt="After clicking a function name the page has jumped to its explanation; a 'Back' box in the corner names the section the reader came from">
 </picture>
 
-**Scenarios.** Which functions run, in which order, for the normal path and for each case the
-change exists for.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/scenarios-dark.png">
-  <img src="docs/images/scenarios-light.png" alt="Three scenarios as numbered steps naming the functions in execution order">
-</picture>
-
-**Known limits and verification status.** What the change does not cover, and which tests and
-checks were run — only results that were actually seen or recorded.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/status-dark.png">
-  <img src="docs/images/status-light.png" alt="Known limits as notes and verification status as cards: done items and one open item">
-</picture>
-
 **Same function, two levels.** `low` keeps to the lines that are the change; `high` explains every
 condition with worked examples for readers who do not program.
 
