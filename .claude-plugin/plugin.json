@@ -1,5 +1,5 @@
 {
-  "name": "explain-changes-to-humans",
+  "name": "explain-changes-to-a-human",
   "description": "Explains uncommitted git changes (or a branch / PR) in any programming language as one plain-language code guide page for anyone who did not write the change, from developers reviewing it to managers and testers, with a checker that proves every changed line is shown.",
   "version": "0.1.0",
   "keywords": ["code-review", "documentation", "git", "diff", "explain"]

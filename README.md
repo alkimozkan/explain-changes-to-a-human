@@ -1,4 +1,4 @@
-# explain-changes-to-humans
+# explain-changes-to-a-human
 
 A Claude Code skill that turns your uncommitted git changes — or a branch or pull request — into
 **one plain-language page for anyone who did not write the change**: a developer reviewing it, a
@@ -28,9 +28,9 @@ away.
 </picture>
 
 **See the example pages live:** the same invented change at three levels —
-[`low`](https://alkimozkan.github.io/explain-changes-to-humans/reference-low.html) ·
-[`medium`](https://alkimozkan.github.io/explain-changes-to-humans/reference-medium.html) ·
-[`high`](https://alkimozkan.github.io/explain-changes-to-humans/reference-high.html)
+[`low`](https://alkimozkan.github.io/explain-changes-to-a-human/reference-low.html) ·
+[`medium`](https://alkimozkan.github.io/explain-changes-to-a-human/reference-medium.html) ·
+[`high`](https://alkimozkan.github.io/explain-changes-to-a-human/reference-high.html)
 (sources in [`skills/explain-changes/assets/`](skills/explain-changes/assets/)).
 
 ## What makes it different
@@ -57,8 +57,8 @@ away.
 As a plugin (Claude Code):
 
 ```text
-/plugin marketplace add alkimozkan/explain-changes-to-humans
-/plugin install explain-changes-to-humans@explain-changes-to-humans
+/plugin marketplace add alkimozkan/explain-changes-to-a-human
+/plugin install explain-changes-to-a-human@explain-changes-to-a-human
 ```
 
 Or copy the skill folder by hand:

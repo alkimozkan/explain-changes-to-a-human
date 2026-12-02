@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "explain-changes-to-humans",
+  "name": "explain-changes-to-a-human",
   "description": "Plain-language code guides for uncommitted changes, branches and pull requests.",
   "owner": {
     "name": "alkimozkan"
   },
   "plugins": [
     {
-      "name": "explain-changes-to-humans",
+      "name": "explain-changes-to-a-human",
       "description": "Explains uncommitted git changes (or a branch / PR) in any programming language as one plain-language code guide page for anyone who did not write the change, from developers reviewing it to managers and testers, with a checker that proves every changed line is shown.",
       "source": "./",
       "category": "development"

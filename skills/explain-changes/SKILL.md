@@ -17,8 +17,8 @@ background.
 diff", "write a code guide", "explain this branch / PR to a reviewer", "make a page that explains
 these changes to a manager / tester", or the same in the user's language (e.g. Turkish
 "commitlenmemiş değişiklikleri anlat", "kod rehberi hazırla"), or `/explain-changes [level]
-[base]` (installed from the `explain-changes-to-humans` plugin:
-`/explain-changes-to-humans:explain-changes`).
+[base]` (installed from the `explain-changes-to-a-human` plugin:
+`/explain-changes-to-a-human:explain-changes`).
 
 Run the scripts with `python3` (on Windows usually `python`).
 
