@@ -283,7 +283,7 @@ a.xref:hover, a.xref:focus-visible { color: var(--led); text-decoration-style: s
     <text x="572" y="105" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">outbox</text>
   </g>
 </svg>
-<figcaption class="cap">The worst case, when every attempt fails. The numbers under the line are the pauses. As soon as one attempt succeeds, the exporter stops; the outbox is used only after the fourth failure.</figcaption>
+<figcaption class="cap">The worst case, when every attempt fails. The numbers between the dots are the pauses; the numbers below them are the moments of the attempts. As soon as one attempt succeeds, the exporter stops; the outbox is used only after the fourth failure.</figcaption>
 </figure>
 
 <p>The files are explained in this order: <code>config.py</code> sets the limits, <code>retry.py</code> defines the new "try again" rule, and <code>export.py</code> uses it in the nightly job.</p>

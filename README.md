@@ -52,6 +52,62 @@ away.
 - **One self-contained HTML file.** Light and dark theme, phone-friendly, clickable function names
   that jump to their explanation with a "Back" button — no server, no build step.
 
+## A tour of a code guide
+
+All screenshots come from the [`medium` example page](https://alkimozkan.github.io/explain-changes-to-a-human/reference-medium.html)
+unless noted; they follow your light or dark theme.
+
+**The big picture.** Who decides, who acts and what crosses between them, with the new pieces
+highlighted and the failure path in its own colour — plus a timeline where one helps. It ends with
+the reading order of the file sections.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/picture-dark.png">
+  <img src="docs/images/picture-light.png" alt="The big picture: two lanes (exporter, accounting service) joined by a bridge, a timeline of four attempts ending in the outbox, and the reading order">
+</picture>
+
+**Click a function name, jump to its explanation.** In the local HTML mode every explained function
+is a link. A "Back" box remembers where you came from — here the reader clicked `send_with_retry`
+inside `export_daily`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/xref-dark.png">
+  <img src="docs/images/xref-light.png" alt="After clicking a function name the page has jumped to its explanation; a 'Back' box in the corner names the section the reader came from">
+</picture>
+
+**Scenarios.** Which functions run, in which order, for the normal path and for each case the
+change exists for.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/scenarios-dark.png">
+  <img src="docs/images/scenarios-light.png" alt="Three scenarios as numbered steps naming the functions in execution order">
+</picture>
+
+**Known limits and verification status.** What the change does not cover, and which tests and
+checks were run — only results that were actually seen or recorded.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/status-dark.png">
+  <img src="docs/images/status-light.png" alt="Known limits as notes and verification status as cards: done items and one open item">
+</picture>
+
+**Same function, two levels.** `low` keeps to the lines that are the change; `high` explains every
+condition with worked examples for readers who do not program.
+
+`low` — two callouts, one line each:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/level-low-dark.png">
+  <img src="docs/images/level-low-light.png" alt="send_with_retry at level low: two callouts with one-line notes">
+</picture>
+
+`high` — ten callouts, with the values worked through:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/level-high-dark.png">
+  <img src="docs/images/level-high-light.png" alt="send_with_retry at level high: ten callouts with longer notes and worked examples">
+</picture>
+
 ## Install
 
 As a plugin (Claude Code):
